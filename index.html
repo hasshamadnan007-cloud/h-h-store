@@ -4,97 +4,218 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="z9o0fUBNoWjeEeRpqXWi9caVAE9LX_9nTAhh7H1i9Ro" />
-  <title>H&amp;H Støre — Perfumes, Watches &amp; Cosmetics</title>
+  <title>H&amp;H Støre — Scents, Watches, Cosmetics &amp; Audio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-2: #f3ede2;
+      --border: #e5dccd;
+      --primary: #143d32;
+      --primary-hover: #0e2c24;
+      --accent: #b8893c;
+      --accent-soft: rgba(184, 137, 60, 0.12);
+      --text: #1c1b18;
+      --muted: #666157;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f0f11;
-      color: #f5f3ef;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+    }
+    h1, h2, .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      letter-spacing: 0.3px;
     }
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(15, 15, 17, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #26262b;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
       padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand { font-size: 1.2rem; font-weight: 700; color: #e6c77c; text-decoration: none; }
+    .brand {
+      font-size: 1.55rem; font-weight: 700; color: var(--primary);
+      text-decoration: none;
+    }
+    .brand span {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.65rem; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--accent); margin-top: -3px; font-weight: 600;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .insta-btn {
+      background: var(--surface); color: var(--primary);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 8px 14px; font-size: 0.83rem; font-weight: 600;
+      text-decoration: none; transition: 0.2s ease;
+    }
+    .insta-btn:hover { border-color: var(--accent); color: var(--accent); }
     .admin-btn {
-      background: transparent; color: #e6c77c;
-      border: 1px solid #e6c77c; border-radius: 7px;
-      padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 999px; padding: 8px 15px;
+      font-size: 0.83rem; font-weight: 600; cursor: pointer;
+      transition: 0.2s ease;
     }
+    .admin-btn:hover { background: var(--primary-hover); }
+
     .hero {
-      padding: 52px 20px; text-align: center;
-      background: radial-gradient(circle at top, #231f17 0%, #0f0f11 72%);
+      padding: 58px 20px 44px; text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(184, 137, 60, 0.16), transparent 60%),
+        linear-gradient(180deg, #f3ede2 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
     }
-    .hero h1 { font-size: 1.95rem; margin-bottom: 10px; }
-    .hero p { max-width: 580px; margin: 0 auto 20px; color: #c7c3ba; }
+    .kicker {
+      display: inline-block; font-size: 0.74rem; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--accent);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px; font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.15; margin-bottom: 12px; color: var(--primary);
+    }
+    .hero p { max-width: 580px; margin: 0 auto 24px; color: var(--muted); font-size: 0.98rem; }
+    .hero-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-block; width: 100%;
-      background: #e6c77c; color: #111; font-weight: 600;
-      padding: 10px 16px; border: none; border-radius: 8px;
+      background: var(--primary); color: #fff; font-weight: 600;
+      padding: 11px 16px; border: none; border-radius: 10px;
       text-decoration: none; cursor: pointer; font-size: 0.92rem; text-align: center;
+      transition: 0.2s ease;
     }
-    .hero .btn { width: auto; padding: 11px 22px; }
+    .btn:hover { background: var(--primary-hover); }
+    .hero-btns .btn, .hero-btns .btn-secondary { width: auto; padding: 12px 22px; border-radius: 999px; }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface); color: var(--primary);
+      border: 1px solid var(--primary); font-weight: 600;
+      text-decoration: none; font-size: 0.92rem; transition: 0.2s ease;
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
     .btn-outline {
       display: inline-block; width: 100%; margin-top: 8px;
-      background: transparent; color: #e6c77c;
-      border: 1px solid #e6c77c; font-weight: 600;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; cursor: pointer;
+      background: transparent; color: var(--primary);
+      border: 1px solid var(--border); font-weight: 600;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.85rem; cursor: pointer;
     }
-    .section { max-width: 1080px; margin: 0 auto; padding: 40px 20px; }
-    .section h2 { font-size: 1.45rem; margin-bottom: 18px; color: #e6c77c; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .btn-outline:hover { background: var(--surface-2); border-color: var(--accent); }
+    .btn-del {
+      display: inline-block; width: 100%; margin-top: 8px;
+      background: #fff5f5; color: #b42318;
+      border: 1px solid #f2c2be; font-weight: 600;
+      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; cursor: pointer;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 20px; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active, .chip:hover {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .search-box input {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 8px 16px; font-size: 0.88rem; min-width: 220px;
+    }
+    .search-box input:focus { outline: none; border-color: var(--primary); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
     .card {
-      background: #18181c; border: 1px solid #28282f;
-      border-radius: 12px; padding: 20px; scroll-margin-top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; scroll-margin-top: 86px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(20, 61, 50, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20, 61, 50, 0.1); }
+    .card-media {
+      width: 100%; height: 200px; object-fit: cover;
+      background: var(--surface-2); display: block;
+    }
+    .card-placeholder {
+      width: 100%; height: 150px;
+      background: linear-gradient(135deg, #efe7d8 0%, #e4d8c3 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary); font-family: "Playfair Display", serif;
+      font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .card-body {
+      padding: 20px; display: flex; flex-direction: column;
+      justify-content: space-between; flex: 1;
     }
     .tag {
-      display: inline-block; font-size: 0.76rem; color: #e6c77c;
-      background: rgba(230, 199, 124, 0.12); padding: 2px 10px;
-      border-radius: 999px; margin-bottom: 8px;
+      display: inline-block; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 1.2px; color: var(--accent);
+      background: var(--accent-soft); padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 10px; font-weight: 700;
     }
-    .card h3 { margin-bottom: 6px; }
-    .price { color: #e6c77c; font-weight: 700; margin-bottom: 6px; }
-    .card p { color: #bdb9b0; font-size: 0.9rem; }
-    .item-actions { margin-top: 12px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 4px; color: var(--primary); }
+    .price { color: var(--accent); font-weight: 700; font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .item-actions { margin-top: 16px; }
 
     /* Admin Panel */
     #admin-panel {
-      display: none; max-width: 640px; margin: 24px auto 0;
-      background: #18181c; border: 1px solid #e6c77c55;
-      border-radius: 12px; padding: 20px;
+      display: none; max-width: 660px; margin: 24px auto 0;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      border-radius: 18px; padding: 22px;
     }
-    #admin-panel h3 { color: #e6c77c; margin-bottom: 12px; }
-    .sub-box {
-      margin-top: 18px; padding-top: 16px;
-      border-top: 1px solid #2b2b33;
-    }
+    #admin-panel h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.15rem; }
+    .sub-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
     .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.85rem; color: #c7c3ba; margin-bottom: 4px; }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .field input, .field select, textarea {
-      width: 100%; padding: 9px 11px; border-radius: 7px;
-      border: 1px solid #3a3a44; background: #101014; color: #fff; font-size: 0.92rem;
+      width: 100%; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem;
     }
-    textarea { min-height: 95px; font-family: monospace; font-size: 0.8rem; margin-top: 10px; }
-    .msg-err { color: #ff7b7b; font-size: 0.85rem; margin: 6px 0; }
-    .msg-ok { color: #8be9a8; font-size: 0.85rem; margin: 6px 0; }
+    textarea { min-height: 90px; font-family: monospace; font-size: 0.8rem; margin-top: 10px; }
+    .preview-thumb {
+      max-width: 140px; max-height: 140px; border-radius: 10px;
+      margin-top: 8px; display: none; border: 1px solid var(--border);
+    }
+    .msg-err { color: #c0392b; font-size: 0.85rem; margin: 6px 0; font-weight: 600; }
+    .msg-ok { color: #1e7e5c; font-size: 0.85rem; margin: 6px 0; font-weight: 600; }
 
     footer {
-      border-top: 1px solid #26262b; padding: 24px 20px;
-      text-align: center; color: #9e9a92; font-size: 0.88rem; margin-top: 30px;
+      border-top: 1px solid var(--border); padding: 28px 20px;
+      text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 32px;
+      background: var(--surface-2);
     }
-    footer a { color: #e6c77c; text-decoration: none; }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
-    <a href="#" class="brand">H&amp;H Støre</a>
-    <button type="button" class="admin-btn" onclick="toggleAdminBox()">Admin Login</button>
+    <a href="#" class="brand">H&amp;H Støre<span>Perfumes · Watches · Cosmetics · Audio</span></a>
+    <div class="nav-actions">
+      <a id="header-insta" href="https://www.instagram.com/h.h_store26?evlk=Z3J3NW93OXFyNWJw" target="_blank" rel="noopener noreferrer" class="insta-btn">Instagram</a>
+      <button type="button" class="admin-btn" onclick="toggleAdminBox()">Admin Login</button>
+    </div>
   </header>
 
   <div id="admin-panel">
@@ -102,41 +223,51 @@
       <h3>Admin Login</h3>
       <div class="field">
         <label for="admin-pass">Password</label>
-        <input type="password" id="admin-pass" placeholder="Enter your admin password" />
+        <input type="password" id="admin-pass" placeholder="Enter admin password" />
       </div>
       <div class="msg-err" id="admin-err"></div>
       <button type="button" class="btn" onclick="checkAdminPass()">Login</button>
     </div>
 
     <div id="admin-workspace" style="display:none;">
-      <h3>Upload / Add New Item</h3>
+      <h3>Post New Item</h3>
       <div class="field">
         <label for="item-cat">Category</label>
         <select id="item-cat">
           <option value="Perfumes">Perfumes</option>
           <option value="Watches">Watches</option>
           <option value="Cosmetics">Cosmetics</option>
+          <option value="Audio">Audio (Headphones &amp; Airbuds)</option>
         </select>
       </div>
       <div class="field">
         <label for="item-name">Item Name</label>
-        <input type="text" id="item-name" placeholder="e.g. Midnight Amber 100ml" />
+        <input type="text" id="item-name" placeholder="e.g. Pulse Smart Watch" />
       </div>
       <div class="field">
         <label for="item-price">Price (Rs.)</label>
-        <input type="text" id="item-price" placeholder="e.g. 3,200" />
+        <input type="text" id="item-price" placeholder="e.g. 4,500" />
       </div>
       <div class="field">
         <label for="item-desc">Short Details</label>
-        <input type="text" id="item-desc" placeholder="Long-lasting woody scent..." />
+        <input type="text" id="item-desc" placeholder="Clean look, long battery &amp; warranty..." />
       </div>
-      <button type="button" class="btn" onclick="generateItemCard()">Generate Card &amp; Add Preview</button>
+      <div class="field">
+        <label for="item-photo">Attach Item Picture (Gallery / Camera)</label>
+        <input type="file" id="item-photo" accept="image/*" onchange="handlePhotoUpload(event)" />
+        <img id="photo-preview" class="preview-thumb" alt="Selected item preview" />
+      </div>
+      <div class="field">
+        <label for="item-img-url">Or Paste Image Link (Optional)</label>
+        <input type="url" id="item-img-url" placeholder="https://..." />
+      </div>
+      <button type="button" class="btn" onclick="postItem()">Post &amp; Save Item</button>
       <div class="msg-ok" id="gen-msg"></div>
-      <textarea id="generated-html" readonly placeholder="Generated card HTML will appear here..."></textarea>
-      <button type="button" class="btn-outline" onclick="copyGeneratedHtml()">Copy Card HTML</button>
+      <textarea id="generated-html" readonly placeholder="Optional HTML snippet if you want to commit to GitHub..."></textarea>
+      <button type="button" class="btn-outline" onclick="copyGeneratedHtml()">Copy HTML Snippet</button>
 
       <div class="sub-box">
-        <h3>Change Admin Password</h3>
+        <h3>Reset / Change Admin Password</h3>
         <div class="field">
           <label for="curr-pass">Current Password</label>
           <input type="password" id="curr-pass" placeholder="Enter current password" />
@@ -153,59 +284,115 @@
   </div>
 
   <section class="hero">
-    <h1>Perfumes, Watches &amp; Cosmetics</h1>
-    <p>Direct WhatsApp ordering from H&amp;H Støre.</p>
-    <a href="https://wa.me/923082677612" target="_blank" rel="noopener noreferrer" class="btn">Order on WhatsApp</a>
-  </section>
-
-  <section class="section">
-    <h2>Items</h2>
-    <div class="grid" id="items-grid">
-      <div class="card" id="royal-oud-perfume">
-        <span class="tag">Perfumes</span>
-        <h3>Royal Oud Perfume</h3>
-        <div class="price">Rs. 3,500</div>
-        <p>Long-lasting woody fragrance for daily and evening wear.</p>
-        <div class="item-actions">
-          <a href="https://wa.me/923082677612?text=Assalam-o-Alaikum%20H%26H%20St%C3%B8re%2C%20I%20want%20to%20order%20Royal%20Oud%20Perfume%20(Rs.%203%2C500)." target="_blank" rel="noopener noreferrer" class="btn">Order on WhatsApp</a>
-          <button type="button" class="btn-outline" onclick="copyItemLink('royal-oud-perfume')">Copy Item Link</button>
-        </div>
-      </div>
-
-      <div class="card" id="classic-gold-watch">
-        <span class="tag">Watches</span>
-        <h3>Classic Gold Watch</h3>
-        <div class="price">Rs. 4,800</div>
-        <p>Sleek wristwatch for clean everyday style.</p>
-        <div class="item-actions">
-          <a href="https://wa.me/923082677612?text=Assalam-o-Alaikum%20H%26H%20St%C3%B8re%2C%20I%20want%20to%20order%20Classic%20Gold%20Watch%20(Rs.%204%2C800)." target="_blank" rel="noopener noreferrer" class="btn">Order on WhatsApp</a>
-          <button type="button" class="btn-outline" onclick="copyItemLink('classic-gold-watch')">Copy Item Link</button>
-        </div>
-      </div>
-
-      <div class="card" id="velvet-lip-tint">
-        <span class="tag">Cosmetics</span>
-        <h3>Velvet Lip &amp; Cheek Tint</h3>
-        <div class="price">Rs. 1,650</div>
-        <p>Lightweight blendable tint for a natural finish.</p>
-        <div class="item-actions">
-          <a href="https://wa.me/923082677612?text=Assalam-o-Alaikum%20H%26H%20St%C3%B8re%2C%20I%20want%20to%20order%20Velvet%20Lip%20%26%20Cheek%20Tint%20(Rs.%201%2C650)." target="_blank" rel="noopener noreferrer" class="btn">Order on WhatsApp</a>
-          <button type="button" class="btn-outline" onclick="copyItemLink('velvet-lip-tint')">Copy Item Link</button>
-        </div>
-      </div>
+    <div class="kicker">H&amp;H Støre Official</div>
+    <h1>Curated Luxury for Every Day</h1>
+    <p>Perfumes, watches, cosmetics, headphones &amp; airbuds—browse prices directly and order on WhatsApp or follow us on Instagram.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/923082677612" target="_blank" rel="noopener noreferrer" class="btn">Order on WhatsApp</a>
+      <a id="hero-insta" href="https://www.instagram.com/h.h_store26?evlk=Z3J3NW93OXFyNWJw" target="_blank" rel="noopener noreferrer" class="btn-secondary">Follow on Instagram</a>
     </div>
   </section>
 
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters" id="filter-chips">
+        <button type="button" class="chip active" onclick="filterCategory('All', this)">All</button>
+        <button type="button" class="chip" onclick="filterCategory('Perfumes', this)">Perfumes</button>
+        <button type="button" class="chip" onclick="filterCategory('Watches', this)">Watches</button>
+        <button type="button" class="chip" onclick="filterCategory('Cosmetics', this)">Cosmetics</button>
+        <button type="button" class="chip" onclick="filterCategory('Audio', this)">Headphones &amp; Airbuds</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="Search items..." oninput="applyFilters()" />
+      </div>
+    </div>
+
+    <div class="grid" id="items-grid"></div>
+  </main>
+
   <footer>
-    <p>&copy; 2026 H&amp;H Støre. WhatsApp: <a href="https://wa.me/923082677612">+92 308 2677612</a></p>
+    <p>&copy; 2026 H&amp;H Støre · <a href="https://wa.me/923082677612">WhatsApp: +92 308 2677612</a> · <a id="footer-insta" href="https://www.instagram.com/h.h_store26?evlk=Z3J3NW93OXFyNWJw" target="_blank" rel="noopener noreferrer">Instagram</a></p>
   </footer>
 
   <script>
-    const DEFAULT_PASS = "hhstore123";
-    const PASS_KEY = "hh_admin_pass_v1";
+    const INSTAGRAM_URL = "https://www.instagram.com/h.h_store26?evlk=Z3J3NW93OXFyNWJw";
+    const DEFAULT_PASS = "hhstore2026";
+    const PASS_KEY = "hh_admin_pass_v2";
+    const ITEMS_KEY = "hh_store_items_v1";
+
+    const STARTER_ITEMS = [
+      {
+        id: "royal-oud-perfume",
+        cat: "Perfumes",
+        name: "Royal Oud Perfume",
+        price: "3,500",
+        desc: "Rich woody & oriental aroma crafted for lasting presence.",
+        img: ""
+      },
+      {
+        id: "classic-gold-watch",
+        cat: "Watches",
+        name: "Classic Gold Watch",
+        price: "4,800",
+        desc: "Clean metallic finish built for sharp daily styling.",
+        img: ""
+      },
+      {
+        id: "velvet-lip-tint",
+        cat: "Cosmetics",
+        name: "Velvet Lip & Cheek Tint",
+        price: "1,650",
+        desc: "Weightless, smooth tint for a fresh natural glow.",
+        img: ""
+      },
+      {
+        id: "pro-wireless-airbuds",
+        cat: "Audio",
+        name: "Pro Wireless Airbuds",
+        price: "2,800",
+        desc: "Crisp sound, clear calls, and pocket-ready charging case.",
+        img: ""
+      },
+      {
+        id: "studio-wireless-headphones",
+        cat: "Audio",
+        name: "Studio Wireless Headphones",
+        price: "4,200",
+        desc: "Deep bass, cushioned earcups, and comfortable long listening.",
+        img: ""
+      }
+    ];
+
+    let activeCategory = "All";
+    let uploadedPhotoData = "";
+    let isLoggedIn = false;
+
+    ["header-insta", "hero-insta", "footer-insta"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = INSTAGRAM_URL;
+    });
 
     function getAdminPass() {
       return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(ITEMS_KEY);
+        if (!raw) return [...STARTER_ITEMS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...STARTER_ITEMS];
+      } catch (e) {
+        return [...STARTER_ITEMS];
+      }
+    }
+
+    function saveItems(items) {
+      try {
+        localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
+      } catch (e) {
+        alert("Photo size browser memory se thora zyada ho gaya—thori chhoti photo try karein.");
+      }
     }
 
     function toggleAdminBox() {
@@ -218,8 +405,10 @@
       const err = document.getElementById("admin-err");
       if (val === getAdminPass()) {
         err.textContent = "";
+        isLoggedIn = true;
         document.getElementById("admin-auth").style.display = "none";
         document.getElementById("admin-workspace").style.display = "block";
+        renderItems();
       } else {
         err.textContent = "Galat password.";
       }
@@ -245,7 +434,52 @@
       localStorage.setItem(PASS_KEY, newVal);
       document.getElementById("curr-pass").value = "";
       document.getElementById("new-pass").value = "";
-      ok.textContent = "Password is browser ke liye update ho gaya!";
+      ok.textContent = "Password update ho gaya!";
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        uploadedPhotoData = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 500;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedPhotoData = canvas.toDataURL("image/jpeg", 0.72);
+          const prev = document.getElementById("photo-preview");
+          prev.src = uploadedPhotoData;
+          prev.style.display = "block";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll("#filter-chips .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      document.querySelectorAll("#items-grid .card").forEach((card) => {
+        const cat = card.getAttribute("data-cat") || "";
+        const text = card.innerText.toLowerCase();
+        const catMatch = activeCategory === "All" || cat === activeCategory;
+        const searchMatch = !q || text.includes(q);
+        card.style.display = catMatch && searchMatch ? "flex" : "none";
+      });
     }
 
     function slugify(str) {
@@ -253,45 +487,8 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    function generateItemCard() {
-      const cat = document.getElementById("item-cat").value;
-      const name = document.getElementById("item-name").value.trim();
-      const price = document.getElementById("item-price").value.trim() || "0";
-      const desc = document.getElementById("item-desc").value.trim() || "Available now at H&H Støre.";
-
-      if (!name) {
-        document.getElementById("gen-msg").textContent = "Item ka naam likho.";
-        return;
-      }
-
-      const id = slugify(name);
-      const waText = encodeURIComponent(`Assalam-o-Alaikum H&H Støre, I want to order ${name} (Rs. ${price}).`);
-      const cardHtml = `<div class="card" id="${id}">\n  <span class="tag">${escapeHtml(cat)}</span>\n  <h3>${escapeHtml(name)}</h3>\n  <div class="price">Rs. ${escapeHtml(price)}</div>\n  <p>${escapeHtml(desc)}</p>\n  <div class="item-actions">\n    <a href="https://wa.me/923082677612?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn">Order on WhatsApp</a>\n    <button type="button" class="btn-outline" onclick="copyItemLink('${id}')">Copy Item Link</button>\n  </div>\n</div>`;
-
-      document.getElementById("items-grid").insertAdjacentHTML("beforeend", cardHtml);
-      document.getElementById("generated-html").value = cardHtml;
-      document.getElementById("gen-msg").textContent = "Card add ho gaya! Sab ko live dikhane ke liye neeche ka code copy karke GitHub index.html mein paste kar do.";
-    }
-
-    function copyGeneratedHtml() {
-      const ta = document.getElementById("generated-html");
-      if (!ta.value) return;
-      navigator.clipboard?.writeText(ta.value).catch(() => {});
-      alert("Card HTML copy ho gaya!");
-    }
-
-    function copyItemLink(itemId) {
-      const shareUrl = window.location.origin + window.location.pathname + "#" + itemId;
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => alert("Link copy ho gaya:\n" + shareUrl)).catch(() => prompt("Copy link:", shareUrl));
-      } else {
-        prompt("Copy link:", shareUrl);
-      }
-    }
-  </script>
-</body>
-  </html>
-  
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"
